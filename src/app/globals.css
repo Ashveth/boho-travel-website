@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold: #d4af37;
+  --color-gold-dark: #aa7c11;
+  --color-charcoal: #121212;
+  --color-deep-black: #050505;
+  --color-forest: #1b4d3e;
+  --color-forest-dark: #0f2c22;
+  --color-earth-brown: #5c4033;
+  --color-soft-white: #f5f5f7;
+  
+  --color-accent-tribe: var(--accent-tribe);
+  --color-accent-tribe-hover: var(--accent-tribe-hover);
+  --color-accent-glow: var(--accent-glow);
+  --color-accent-bg: var(--accent-bg);
+}
+
+:root {
+  --background: #050505;
+  --foreground: #ededed;
+  
+  /* Defaults to Chhora (Gold) */
+  --accent-tribe: #d4af37;
+  --accent-tribe-hover: #aa7c11;
+  --accent-glow: rgba(212, 175, 55, 0.35);
+  --accent-bg: rgba(212, 175, 55, 0.05);
+}
+
+:root[data-tribe="chhora"] {
+  --accent-tribe: #d4af37;
+  --accent-tribe-hover: #aa7c11;
+  --accent-glow: rgba(212, 175, 55, 0.35);
+  --accent-bg: rgba(212, 175, 55, 0.05);
+}
+
+:root[data-tribe="chhori"] {
+  --accent-tribe: #4ade80; /* Vibrant green */
+  --accent-tribe-hover: #22c55e;
+  --accent-glow: rgba(74, 222, 128, 0.35);
+  --accent-bg: rgba(74, 222, 128, 0.05);
+}
+
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-family: var(--font-geist-sans), sans-serif;
+  cursor: none; /* Hide default cursor to enable custom cursor */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-tribe);
+  border-radius: 4px;
+  border: 2px solid #050505;
+  transition: all 0.3s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-tribe-hover);
+}
+
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: rgba(18, 18, 18, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-hover {
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-panel-hover:hover {
+  border-color: var(--accent-tribe);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-4px);
+}
+
+/* Glowing Typography */
+.text-glow {
+  text-shadow: 0 0 10px var(--accent-glow);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+}
+
+.text-glow-green {
+  text-shadow: 0 0 10px rgba(74, 222, 128, 0.4);
+}
+
+/* Smooth Parallax & Overlays */
+.cinematic-overlay {
+  background: linear-gradient(to top, #050505 0%, rgba(5, 5, 5, 0.4) 50%, rgba(5, 5, 5, 0) 100%);
+}
+
+.radial-glow {
+  background: radial-gradient(circle 800px at 50% 200px, rgba(18, 18, 18, 0.5), rgba(5, 5, 5, 1));
+}
+
+/* Masonry Layout Adjustments */
+.masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  grid-gap: 24px;
+}
+
+/* Hide default cursor on interactive items to maintain customization */
+a, button, select, input, textarea, [role="button"] {
+  cursor: none !important;
+}
+
+/* Slide Reveal Animation classes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Background floating particles simulation */
+.particle {
+  position: absolute;
+  pointer-events: none;
+  background-color: var(--accent-tribe);
+  border-radius: 50%;
+  opacity: 0.15;
+  filter: blur(1px);
+}
